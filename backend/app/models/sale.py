@@ -16,6 +16,7 @@ class Sale(Base, TimestampMixin):
     delivery_fee: Mapped[float] = mapped_column(Numeric(10, 2), nullable=False)
     total_value: Mapped[float] = mapped_column(Numeric(10, 2), nullable=False)
     observations: Mapped[str | None] = mapped_column(Text, nullable=True)
+    observation_status: Mapped[str | None] = mapped_column(String(100), nullable=True)
     seller_pay_pending: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
 
     neighborhood_id: Mapped[int | None] = mapped_column(ForeignKey("neighborhood.id", onupdate="CASCADE"), nullable=True)

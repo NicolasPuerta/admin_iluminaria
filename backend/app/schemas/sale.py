@@ -65,6 +65,7 @@ class SaleBase(BaseModel):
     delivery_fee: Decimal = Field(..., max_digits=10, decimal_places=2)
     total_value: Decimal = Field(..., max_digits=10, decimal_places=2)
     observations: Optional[str] = None
+    observation_status: Optional[str] = Field(None, max_length=100)
     seller_pay_pending: bool = False
     neighborhood_id: Optional[int] = None
     status_id: int
@@ -86,6 +87,7 @@ class SaleUpdate(BaseModel):
     delivery_fee: Optional[Decimal] = Field(None, max_digits=10, decimal_places=2)
     total_value: Optional[Decimal] = Field(None, max_digits=10, decimal_places=2)
     observations: Optional[str] = None
+    observation_status: Optional[str] = Field(None, max_length=100)
     seller_pay_pending: Optional[bool] = None
     neighborhood_id: Optional[int] = None
     status_id: Optional[int] = None
